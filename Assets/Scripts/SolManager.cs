@@ -7,7 +7,7 @@ public class SolManager : MonoBehaviour
     public Toggle solSelectionToggle;
 
     private GameObject currentMesh;
-
+    public GameObject CurrentMesh => currentMesh;
     private void Start()
     {
         foreach (Transform mesh in planetMeshes)
