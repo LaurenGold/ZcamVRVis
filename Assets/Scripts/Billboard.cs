@@ -16,8 +16,15 @@ public class Billboard : MonoBehaviour
 
     private void LateUpdate()
     {
-        // Face the camera
-        transform.rotation = head.rotation;
+        // Face the camera horizontally without tilting
+        Vector3 forward = head.forward;
+        forward.y = 0;
+
+        if (forward.sqrMagnitude > 0.0001f)
+        {
+            transform.rotation = Quaternion.LookRotation(
+                forward, Vector3.up);
+        }
 
         // Find the top of the sphere
         Vector3 target = sphereRenderer.bounds.center;
